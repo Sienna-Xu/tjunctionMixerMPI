@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+caseDir="$(cd "$(dirname "$0")" && pwd)"
+cd "$caseDir"
+
+"$caseDir/scripts/createMesh.sh" medium
+"$caseDir/scripts/compilePartitionQuality.sh"
+"$caseDir/scripts/runFlowParallel.sh" 4 scotch
+"$caseDir/scripts/runScalarParallel.sh" 4 scotch

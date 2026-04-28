@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+
+caseDir="$(cd "$(dirname "$0")" && pwd)"
+cd "$caseDir"
+
+"$caseDir/scripts/cleanCase.sh"
